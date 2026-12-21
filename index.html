@@ -1,815 +1,1089 @@
-```html
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestros Momentos Especiales | 9 Meses, Primera Visita y Tu Cumpleaños</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display & Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Mamá — Con todo el amor de Samuel David</title>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Poppins"', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FFFDF9',
-                        blush: '#FCEEF2',
-                        roseSoft: '#F8D7E0',
-                        burgundy: '#882D49',
-                        burgundyDark: '#631D33',
-                        goldWarm: '#D4AF37',
-                        goldLight: '#F3E5AB'
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <style>
-        /* Estilos personalizados para animaciones, flip cards y corazones flotantes */
-        body {
-            background-color: #FFFDF9;
-            color: #4A3B3E;
-            overflow-x: hidden;
-        }
+  <!-- Tipografías elegantes: Fraunces / Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
 
-        /* Corazones flotantes de fondo */
-        .floating-heart {
-            position: fixed;
-            bottom: -10vh;
-            color: rgba(216, 112, 147, 0.25);
-            user-select: none;
-            pointer-events: none;
-            z-index: 0;
-            animation: floatUp linear infinite;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FAF5EE',
+            cremaOscuro: '#F1E7DA',
+            vino: '#6E2630',
+            vinoOscuro: '#4E1720',
+            terracota: '#B85D43',
+            dorado: '#C79A5B',
+            carbon: '#2D2220',
+            suave: '#6B5B56'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
         }
+      }
+    };
+  </script>
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.7;
-            }
-            80% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(-115vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
-        }
+  <style>
+    /* Estilos suaves y animaciones complementarias */
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Tarjetas giratorias (Flip Cards) */
-        .flip-card {
-            perspective: 1000px;
-            height: 220px;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-            cursor: pointer;
-        }
-        .flip-card.flipped .flip-card-inner,
-        .flip-card:hover .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
+    body {
+      background-color: #FAF5EE;
+      color: #2D2220;
+      overflow-x: hidden;
+    }
 
-        /* Animación de entrada suave al hacer scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* Fondo sutil con textura editorial */
+    .bg-editorial {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(199, 154, 91, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(184, 93, 67, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(110, 38, 48, 0.08), transparent 45%);
+    }
 
-        /* Llama de vela animada */
-        .candle-flame {
-            animation: flicker 1.2s infinite alternate;
-            transform-origin: bottom center;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        .candle-flame.extinguished {
-            animation: none !important;
-            opacity: 0 !important;
-            transform: scale(0) translateY(-8px) !important;
-        }
-        .smoke-wisp {
-            opacity: 0;
-            transition: opacity 0.6s ease, transform 1s ease;
-        }
-        .smoke-wisp.active {
-            opacity: 0.85;
-            transform: translateY(-14px);
-        }
-        @keyframes flicker {
-            0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
-            50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
-            100% { transform: scale(0.96) rotate(-1deg); opacity: 0.9; }
-        }
-    </style>
+    /* Tarjetas 3D para la sección de Razones */
+    .flip-card {
+      perspective: 1100px;
+      min-height: 220px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animación de pétalos / corazones en canvas */
+    #ambient-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #ambient-canvas {
+      z-index: 20;
+    }
+
+    #confetti-canvas {
+      z-index: 50;
+    }
+
+    /* Modal suave */
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+      background-color: rgba(45, 34, 32, 0.55);
+    }
+
+    /* Animación de entrada para abrazo virtual */
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased relative selection:bg-roseSoft selection:text-burgundy">
+<body class="bg-editorial font-sans antialiased selection:bg-vino selection:text-crema">
+  <!-- Lienzos de animación ambiental (pétalos/corazones) y confeti -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-    <!-- Contenedor de corazones flotantes -->
-    <div id="hearts-container" aria-hidden="true"></div>
+  <!-- Barra de navegación superior minimalista -->
+  <header class="sticky top-0 z-30 border-b border-dorado/25 bg-crema/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#inicio" class="flex items-center gap-2.5 text-vino">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-vino/10 text-vino">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+        <span class="font-serif text-lg font-semibold tracking-wide sm:text-xl">Para Mamá</span>
+      </a>
 
-    <!-- Barra de navegación flotante -->
-    <nav class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-roseSoft/60 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-            <a href="#inicio" class="font-serif text-xl sm:text-2xl font-bold text-burgundy flex items-center gap-2">
-                <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i>
-                <span>Para Aura</span>
-            </a>
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-4 text-xs sm:text-sm font-medium text-burgundyDark">
-                <a href="#nueve-meses" class="px-2.5 py-1.5 rounded-full hover:bg-blush transition">9 Meses</a>
-                <a href="#primera-visita" class="px-2.5 py-1.5 rounded-full hover:bg-blush transition">Primera Visita</a>
-                <a href="#cumpleanos" class="px-2.5 py-1.5 rounded-full hover:bg-blush transition">Cumpleaños</a>
-                <button type="button" onclick="triggerHeartRain()" class="bg-burgundy text-white px-3.5 py-1.5 rounded-full shadow-sm hover:bg-burgundyDark transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-wand-magic-sparkles text-goldLight"></i>
-                    <span>Sorpresa</span>
-                </button>
-            </div>
+      <nav class="hidden items-center gap-6 text-sm text-suave md:flex">
+        <a href="#carta" class="transition hover:text-vino">Carta</a>
+        <a href="#momentos" class="transition hover:text-vino">Momentos</a>
+        <a href="#razones" class="transition hover:text-vino">Razones</a>
+        <a href="#abrazo" class="transition hover:text-vino">Abrazo virtual</a>
+      </nav>
+
+      <button
+        id="toggle-petals-btn"
+        type="button"
+        class="inline-flex items-center gap-2 rounded-full border border-dorado/60 bg-white/80 px-3.5 py-2 text-xs font-medium text-vino shadow-sm transition hover:bg-vino hover:text-crema sm:text-sm"
+        aria-pressed="false"
+      >
+        <span id="petals-dot" class="h-2 w-2 rounded-full bg-terracota"></span>
+        <span id="petals-label">Activar pétalos</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1) ENCABEZADO CON DEDICATORIA PRINCIPAL -->
+  <section id="inicio" class="relative px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-dorado/40 bg-white/75 px-4 py-1.5 text-xs tracking-widest text-terracota uppercase shadow-sm">
+        <span>Edición del corazón</span>
+        <span class="text-dorado">•</span>
+        <span>Samuel David Camargo Nossa</span>
+      </div>
+
+      <h1 class="font-serif text-4xl font-semibold leading-tight text-vino sm:text-6xl md:text-7xl">
+        Gracias por ser mi hogar, mi fuerza y mi mejor ejemplo, <span class="italic text-terracota">Mamá</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-suave sm:text-lg">
+        Este rincón digital está hecho para celebrar cada madrugón, cada palabra de aliento, cada entrenamiento compartido y ese amor incondicional que sostiene mi vida todos los días.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button
+          id="hero-petals-btn"
+          type="button"
+          class="inline-flex items-center gap-2.5 rounded-full bg-vino px-6 py-3.5 text-sm font-medium text-crema shadow-md transition hover:bg-vinoOscuro active:scale-[0.99]"
+        >
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span id="hero-petals-text">Reproducir pétalos y corazones</span>
+        </button>
+
+        <button
+          id="mode-style-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-dorado/70 bg-white/85 px-5 py-3.5 text-sm font-medium text-carbon shadow-sm transition hover:border-vino hover:text-vino"
+          title="Alternar entre pétalos suaves y corazones"
+        >
+          <span>Estilo:</span>
+          <strong id="particle-mode-label" class="text-vino">Pétalos</strong>
+        </button>
+
+        <a
+          href="#carta"
+          class="inline-flex items-center gap-2 rounded-full px-4 py-3.5 text-sm font-medium text-vino underline-offset-4 transition hover:underline"
+        >
+          Leer la carta ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) CARTA DE AGRADECIMIENTO -->
+  <section id="carta" class="px-4 py-12 sm:px-6 sm:py-16">
+    <div class="mx-auto max-w-3xl">
+      <article class="relative overflow-hidden rounded-3xl border border-dorado/40 bg-white/90 p-7 shadow-xl shadow-vino/5 sm:p-12">
+        <!-- Adorno superior -->
+        <div class="mb-6 flex items-center justify-between border-b border-cremaOscuro pb-5">
+          <div>
+            <p class="text-xs font-medium tracking-[0.2em] text-terracota uppercase">Carta abierta</p>
+            <h2 class="mt-1 font-serif text-3xl font-semibold text-vino sm:text-4xl">Para ti, Mamá</h2>
+          </div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-crema text-vino border border-dorado/30">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </div>
         </div>
-    </nav>
 
-    <!-- Sección Hero -->
-    <header id="inicio" class="relative z-10 pt-14 pb-20 sm:pt-24 sm:pb-28 px-4 text-center max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush border border-roseSoft text-burgundy text-xs sm:text-sm font-medium mb-6 shadow-sm">
-            <i class="fa-solid fa-sparkles text-goldWarm"></i>
-            <span>Tres capítulos inolvidables junto a Aura</span>
+        <div id="letter-body" class="space-y-5 font-serif text-lg leading-relaxed text-carbon sm:text-xl sm:leading-loose">
+          <p>Mamá,</p>
+          <p>
+            Hay cosas que las palabras a veces alcanzan a rozar, pero nunca a medir del todo. Una de ellas es lo que significas para mí. Desde que tengo memoria, has sido la brújula que me recuerda quién soy, el refugio donde baja el ruido del mundo y la voz que me impulsa cuando siento que el camino pesa.
+          </p>
+          <p>
+            Gracias por acompañarme en cada paso, por celebrar mis logros con orgullo genuino y por sostenerme en los días difíciles sin juzgar, solo amando. Gracias por los momentos sencillos que se volvieron eternos: las charlas largas, los consejos a tiempo, el cariño diario y hasta esas rutinas compartidas donde entrenar juntos en casa nos enseñó que la constancia también se construye en familia.
+          </p>
+          <p>
+            Si hoy puedo mirar hacia adelante con esperanza es porque sé que detrás de mí tengo tu ejemplo. Ojalá esta página te devuelva, aunque sea un poquito, toda la paz y la luz que tú me has dado.
+          </p>
         </div>
-        
-        <h1 class="font-serif text-4xl sm:text-6xl font-bold text-burgundy leading-tight mb-6">
-            Celebrando <span class="italic text-rose-600">nuestro amor</span> y cada instante a tu lado, Aura
-        </h1>
-        
-        <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
-            Hoy quiero detener el tiempo para guardar en este rincón especial tres recuerdos que iluminan mi vida: nuestros maravillosos <strong>9 meses juntos</strong>, la emoción de <strong>mi primera visita a tu casa</strong> y la alegría infinita de celebrar <strong>tu cumpleaños</strong>.
+
+        <div class="mt-8 flex flex-col justify-between gap-4 border-t border-cremaOscuro pt-6 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-sm text-suave">Con todo mi amor y gratitud,</p>
+            <p class="font-serif text-2xl font-semibold italic text-vino">Samuel David Camargo Nossa</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              id="copy-dedication-btn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full border border-dorado/60 bg-crema px-4 py-2.5 text-xs font-medium text-vino transition hover:bg-vino hover:text-crema sm:text-sm"
+            >
+              <span>Copiar dedicatoria</span>
+            </button>
+            <button
+              id="download-dedication-btn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full bg-terracota px-4 py-2.5 text-xs font-medium text-white transition hover:bg-vino sm:text-sm"
+            >
+              <span>Descargar carta (.txt)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback accesible sin alert() -->
+        <div id="letter-feedback" class="mt-4 hidden rounded-xl bg-crema px-4 py-2.5 text-sm text-vino border border-dorado/40" role="status"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3) MOMENTOS ESPECIALES (EDITABLES CON localStorage) -->
+  <section id="momentos" class="px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-6xl">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] text-terracota uppercase">Álbum vivo</p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold text-vino sm:text-5xl">Momentos especiales</h2>
+          <p class="mt-2 max-w-2xl text-sm text-suave sm:text-base">
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            id="add-memory-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full bg-vino px-4 py-2.5 text-sm font-medium text-crema shadow-sm transition hover:bg-vinoOscuro"
+          >
+            <span>+ Agregar recuerdo</span>
+          </button>
+          <button
+            id="reset-memories-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-dorado/60 bg-white/85 px-4 py-2.5 text-sm font-medium text-suave transition hover:text-vino"
+          >
+            Restaurar originales
+          </button>
+        </div>
+      </div>
+
+      <div id="memories-grid" class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <!-- Tarjetas generadas dinámicamente por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) RAZONES POR LAS QUE TE ADMIRO (TARJETAS INTERACTIVAS) -->
+  <section id="razones" class="px-4 py-14 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-xs font-semibold tracking-[0.2em] text-terracota uppercase">Descúbrelas una a una</p>
+        <h2 class="mt-1 font-serif text-3xl font-semibold text-vino sm:text-5xl">Razones por las que te admiro</h2>
+        <p class="mt-3 text-sm text-suave sm:text-base">
+          Haz clic o toca cada tarjeta para girar y leer por qué tu luz me inspira cada día.
+        </p>
+      </div>
+
+      <div id="reasons-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Tarjetas flip generadas por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) SORPRESA / ABRAZO VIRTUAL -->
+  <section id="abrazo" class="px-4 pt-8 pb-20 sm:px-6 sm:pb-28">
+    <div class="mx-auto max-w-4xl">
+      <div class="rounded-3xl border border-dorado/50 bg-gradient-to-br from-vino via-vinoOscuro to-carbon p-8 text-center text-crema shadow-2xl sm:p-14">
+        <p class="text-xs font-semibold tracking-[0.22em] text-dorado uppercase">Un detalle a distancia o cerquita</p>
+        <h2 class="mt-3 font-serif text-3xl font-semibold sm:text-5xl">Sorpresa y abrazo virtual</h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-crema/85 sm:text-base">
+          Si hoy necesitas una pausa, una sonrisa o sentir que te abrazo fuerte, presiona el botón y deja que caiga una lluvia de cariño.
         </p>
 
-        <!-- Botones de navegación rápida a los 3 capítulos -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-            <a href="#nueve-meses" class="group bg-white/90 hover:bg-blush border border-roseSoft p-4 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col items-center">
-                <span class="w-10 h-10 rounded-full bg-roseSoft/60 text-burgundy flex items-center justify-center mb-2 group-hover:scale-110 transition font-serif font-bold">
-                    9
-                </span>
-                <span class="font-serif font-bold text-burgundy">Nuestros 9 Meses</span>
-                <span class="text-xs text-gray-500 mt-1">270+ días de cariño</span>
-            </a>
-
-            <a href="#primera-visita" class="group bg-white/90 hover:bg-blush border border-roseSoft p-4 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col items-center">
-                <span class="w-10 h-10 rounded-full bg-roseSoft/60 text-burgundy flex items-center justify-center mb-2 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-house-chimney-heart"></i>
-                </span>
-                <span class="font-serif font-bold text-burgundy">Primera Visita</span>
-                <span class="text-xs text-gray-500 mt-1">Tu hogar, mi lugar favorito</span>
-            </a>
-
-            <a href="#cumpleanos" class="group bg-white/90 hover:bg-blush border border-roseSoft p-4 rounded-2xl shadow-sm hover:shadow-md transition flex flex-col items-center">
-                <span class="w-10 h-10 rounded-full bg-goldLight/60 text-amber-800 flex items-center justify-center mb-2 group-hover:scale-110 transition">
-                    <i class="fa-solid fa-cake-candles"></i>
-                </span>
-                <span class="font-serif font-bold text-burgundy">Tu Cumpleaños</span>
-                <span class="text-xs text-gray-500 mt-1">Celebrando tu hermosa vida</span>
-            </a>
+        <div class="mt-8">
+          <button
+            id="hug-btn"
+            type="button"
+            class="pulse-soft inline-flex items-center gap-3 rounded-full bg-dorado px-8 py-4 text-base font-semibold text-carbon shadow-lg transition hover:bg-crema"
+          >
+            <svg class="h-5 w-5 fill-current text-vino" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Enviar abrazo virtual</span>
+          </button>
         </div>
-    </header>
 
-    <main class="relative z-10 space-y-24 sm:space-y-32 pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div id="hug-message-box" class="mx-auto mt-8 hidden max-w-xl rounded-2xl border border-dorado/40 bg-white/10 p-6 text-left backdrop-blur-sm">
+          <p class="font-serif text-2xl italic text-dorado" id="hug-title">¡Abrazo enviado con todo el amor!</p>
+          <p class="mt-2 text-sm leading-relaxed text-crema/95 sm:text-base" id="hug-text"></p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button
+              id="next-hug-btn"
+              type="button"
+              class="rounded-full border border-crema/40 px-4 py-1.5 text-xs font-medium text-crema transition hover:bg-crema hover:text-vino"
+            >
+              Otro mensaje de abrazo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- CAPÍTULO 1: NUESTROS 9 MESES -->
-        <section id="nueve-meses" class="reveal scroll-mt-24">
-            <div class="bg-white rounded-3xl shadow-xl shadow-roseSoft/40 border border-roseSoft/80 overflow-hidden">
-                    <!-- Fotografía foto6 -->
-                    <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-br from-blush to-roseSoft/40 flex flex-col items-center justify-center">
-                        <div class="relative group w-full max-w-sm">
-                            <div class="absolute -inset-2 bg-gradient-to-r from-rose-300 to-goldWarm rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500 pointer-events-none"></div>
-                            <div class="relative bg-white p-3 rounded-3xl shadow-md">
-                                <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden bg-blush/60">
-                                    <!-- Foto precargada directamente como foto6 (con respaldo automático de extensiones) -->
-                                    <img id="img-photo-1"
-                                         src="foto6.jpg" 
-                                         data-basename="foto6"
-                                         alt="Nosotros abrazados celebrando nuestros 9 meses" 
-                                         onerror="handleImageError(1)"
-                                         class="w-full h-full object-cover">
-                                    
-                                    <!-- Ilustración SVG de respaldo SOLO si ninguna extensión carga -->
-                                    <div id="fallback-photo-1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-blush via-roseSoft/60 to-cream rounded-2xl">
-                                        <svg class="w-28 h-28 mb-3 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="60" cy="60" r="54" fill="#FCEEF2" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4 4"/>
-                                            <path d="M60 92C60 92 26 70.5 26 47.5C26 37.5 33.8 30 43.5 30C49.5 30 55.2 33 60 38.2C64.8 33 70.5 30 76.5 30C86.2 30 94 37.5 94 47.5C94 70.5 60 92 60 92Z" fill="#882D49"/>
-                                            <path d="M47 56C47 51.5 50.6 48 55 48C57.7 48 60 49.4 61.5 51.5C63 49.4 65.3 48 68 48C72.4 48 76 51.5 76 56C76 66 61.5 75.5 61.5 75.5C61.5 75.5 47 66 47 56Z" fill="#F8D7E0"/>
-                                        </svg>
-                                        <p class="font-serif font-bold text-burgundy text-base">Nuestros 9 Meses Juntos</p>
-                                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                            Archivo enlazado: <span class="font-mono text-[11px] bg-white/90 px-1.5 py-0.5 rounded border border-rose-200 text-burgundy">foto6 (.jpg / .jpeg / .png / .webp)</span>
-                                        </p>
-                                        <p class="text-[11px] text-gray-500 mt-2">
-                                            Asegúrate de que <span class="font-semibold">foto6</span> esté en la misma carpeta que este HTML.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="pt-3 pb-1 text-center">
-                                    <p class="font-serif italic text-burgundy text-sm">"En tus brazos encontré mi paz"</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  <!-- Pie de página -->
+  <footer class="border-t border-dorado/30 bg-cremaOscuro/60 px-4 py-8 text-center text-sm text-suave">
+    <p class="font-serif text-lg text-vino">Hecho con amor para Mamá</p>
+    <p class="mt-1 text-xs">Con cariño infinito — Samuel David Camargo Nossa</p>
+  </footer>
 
-                    <!-- Carta Romántica -->
-                    <div class="lg:col-span-7 p-6 sm:p-12">
-                        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-rose-600 bg-blush px-3 py-1 rounded-full mb-4">
-                            <i class="fa-solid fa-heart"></i> Capítulo I • Aniversario Mensual
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-6">
-                            Felices 9 Meses Juntos
-                        </h2>
-                        
-                        <div class="space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base bg-cream/80 p-6 rounded-2xl border border-roseSoft/60">
-                            <p class="font-serif italic text-lg text-burgundy">Mi querida Aura,</p>
-                            <p>
-                                Parece mentira cómo ha volado el tiempo desde que nuestros caminos se unieron. Hoy cumplimos <strong>9 meses</strong> construyendo una historia llena de risas, complicidad, aprendizaje y un cariño que crece cada día más fuerte.
-                            </p>
-                            <p>
-                                Mirar nuestra foto abrazados con tanta ternura me recuerda por qué eres mi persona favorita en el mundo. Gracias por cada abrazo que reinicia mi día, por escucharme, por apoyarme y por hacer que los momentos más sencillos se sientan extraordinarios.
-                            </p>
-                            <p class="font-medium text-burgundy pt-2">
-                                Por estos 9 meses y por todos los que nos faltan por vivir juntos. ¡Te quiero muchísimo!
-                            </p>
-                        </div>
+  <!-- MODAL PARA EDITAR / CREAR RECUERDOS -->
+  <div
+    id="memory-modal"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="memory-modal-title"
+  >
+    <div class="w-full max-w-lg rounded-3xl border border-dorado/50 bg-crema p-6 shadow-2xl sm:p-8">
+      <div class="flex items-center justify-between">
+        <h3 id="memory-modal-title" class="font-serif text-2xl font-semibold text-vino">Editar recuerdo</h3>
+        <button
+          id="close-modal-btn"
+          type="button"
+          class="rounded-full p-2 text-suave transition hover:bg-cremaOscuro hover:text-vino"
+          aria-label="Cerrar ventana"
+        >
+          ✕
+        </button>
+      </div>
 
-                        <!-- Mini contador simbólico -->
-                        <div class="grid grid-cols-3 gap-3 mt-6 text-center">
-                            <div class="bg-blush/60 p-3 rounded-2xl border border-roseSoft/50">
-                                <span class="block font-serif text-xl sm:text-2xl font-bold text-burgundy">9</span>
-                                <span class="text-xs text-gray-600">Meses mágicos</span>
-                            </div>
-                            <div class="bg-blush/60 p-3 rounded-2xl border border-roseSoft/50">
-                                <span class="block font-serif text-xl sm:text-2xl font-bold text-burgundy">39</span>
-                                <span class="text-xs text-gray-600">Semanas felices</span>
-                            </div>
-                            <div class="bg-blush/60 p-3 rounded-2xl border border-roseSoft/50">
-                                <span class="block font-serif text-xl sm:text-2xl font-bold text-burgundy">∞</span>
-                                <span class="text-xs text-gray-600">Sonrisas contigo</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <form id="memory-form" class="mt-5 space-y-4">
+        <input type="hidden" id="memory-id" />
 
-        <!-- CAPÍTULO 2: MI PRIMERA VISITA A SU CASA -->
-        <section id="primera-visita" class="reveal scroll-mt-24">
-            <div class="bg-white rounded-3xl shadow-xl shadow-roseSoft/40 border border-roseSoft/80 overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-                    <!-- Contenido de Texto -->
-                    <div class="lg:col-span-7 p-6 sm:p-12 order-2 lg:order-1">
-                        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-amber-800 bg-goldLight/50 px-3 py-1 rounded-full mb-4">
-                            <i class="fa-solid fa-house-heart"></i> Capítulo II • Un Paso Especial
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-6">
-                            Mi Primera Visita a Tu Casa
-                        </h2>
-                        
-                        <div class="space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
-                            <p>
-                                Todavía recuerdo los nervios bonitos y la enorme emoción de cruzar esa puerta por primera vez. Estar en tu espacio, conocer un pedacito más de tu mundo y compartir contigo en tu casa fue un momento que guardo como un tesoro.
-                            </p>
-                            <p>
-                                Bastó sentarnos juntos y ver esa sonrisa tuya tan radiante, Aura, para que cualquier nervio desapareciera al instante. Me hiciste sentir bienvenido, cómodo y feliz, confirmando que no importa el lugar: <strong>donde estés tú, siempre se siente como hogar</strong>.
-                            </p>
-                        </div>
+        <div>
+          <label for="memory-title" class="block text-xs font-semibold tracking-wide text-carbon uppercase">Título del momento</label>
+          <input
+            id="memory-title"
+            type="text"
+            required
+            placeholder="Ej. Entrenar juntos en casa"
+            class="mt-1.5 w-full rounded-xl border border-dorado/50 bg-white px-4 py-2.5 text-sm text-carbon focus:border-vino focus:outline-none"
+          />
+        </div>
 
-                        <div class="mt-8 p-4 rounded-2xl bg-gradient-to-r from-blush to-cream border-l-4 border-burgundy flex items-start gap-3">
-                            <i class="fa-solid fa-quote-left text-burgundy/40 text-2xl mt-1"></i>
-                            <p class="font-serif italic text-burgundyDark text-sm sm:text-base">
-                                "Nuestras sonrisas en esa foto lo dicen todo: fue uno de los días más lindos y especiales que hemos compartido."
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Fotografía foto7 -->
-                    <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-bl from-goldLight/30 via-blush to-roseSoft/40 flex flex-col items-center justify-center order-1 lg:order-2">
-                        <div class="relative group w-full max-w-sm">
-                            <div class="absolute -inset-2 bg-gradient-to-r from-goldWarm to-rose-300 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500 pointer-events-none"></div>
-                            <div class="relative bg-white p-3 rounded-3xl shadow-md">
-                                <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden bg-blush/60">
-                                    <!-- Foto precargada directamente como foto7 (con respaldo automático de extensiones) -->
-                                    <img id="img-photo-2"
-                                         src="foto7.jpg" 
-                                         data-basename="foto7"
-                                         alt="Sonriendo juntos en mi primera visita a tu casa" 
-                                         onerror="handleImageError(2)"
-                                         class="w-full h-full object-cover">
+        <div>
+          <label for="memory-tag" class="block text-xs font-semibold tracking-wide text-carbon uppercase">Etiqueta o fecha</label>
+          <input
+            id="memory-tag"
+            type="text"
+            placeholder="Ej. Constancia • En casa"
+            class="mt-1.5 w-full rounded-xl border border-dorado/50 bg-white px-4 py-2.5 text-sm text-carbon focus:border-vino focus:outline-none"
+          />
+        </div>
 
-                                    <!-- Ilustración SVG de respaldo SOLO si ninguna extensión carga -->
-                                    <div id="fallback-photo-2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cream via-goldLight/40 to-blush rounded-2xl">
-                                        <svg class="w-28 h-28 mb-3 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="60" cy="60" r="54" fill="#FFFDF9" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4 4"/>
-                                            <path d="M26 58L60 30L94 58" stroke="#882D49" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                                            <path d="M36 52V88H84V52" fill="#FCEEF2" stroke="#882D49" stroke-width="4" stroke-linejoin="round"/>
-                                            <path d="M60 76C60 76 48 68.5 48 60.5C48 56.8 50.9 54 54.5 54C56.7 54 58.7 55.1 60 56.9C61.3 55.1 63.3 54 65.5 54C69.1 54 72 56.8 72 60.5C72 68.5 60 76 60 76Z" fill="#E11D48"/>
-                                        </svg>
-                                        <p class="font-serif font-bold text-burgundy text-base">Mi Primera Visita a Tu Casa</p>
-                                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                            Archivo enlazado: <span class="font-mono text-[11px] bg-white/90 px-1.5 py-0.5 rounded border border-amber-300 text-burgundy">foto7 (.jpg / .jpeg / .png / .webp)</span>
-                                        </p>
-                                        <p class="text-[11px] text-gray-500 mt-2">
-                                            Asegúrate de que <span class="font-semibold">foto7</span> esté en la misma carpeta que este HTML.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="pt-3 pb-1 text-center">
-                                    <p class="font-serif italic text-burgundy text-sm">"La felicidad de estar juntos en tu hogar"</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div>
+          <label for="memory-desc" class="block text-xs font-semibold tracking-wide text-carbon uppercase">Historia o detalle</label>
+          <textarea
+            id="memory-desc"
+            rows="3"
+            required
+            placeholder="Escribe por qué este momento es especial..."
+            class="mt-1.5 w-full rounded-xl border border-dorado/50 bg-white px-4 py-2.5 text-sm text-carbon focus:border-vino focus:outline-none"
+          ></textarea>
+        </div>
 
-        <!-- CAPÍTULO 3: TU CUMPLEAÑOS -->
-        <section id="cumpleanos" class="reveal scroll-mt-24">
-            <div class="bg-gradient-to-br from-burgundy to-burgundyDark text-white rounded-3xl shadow-2xl overflow-hidden relative">
-                <!-- Decoración sutil -->
-                <div class="absolute top-0 right-0 w-64 h-64 bg-goldWarm/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none"></div>
-                
-                    <!-- Fotografía foto8 -->
-                    <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center">
-                        <div class="relative group w-full max-w-sm">
-                            <div class="absolute -inset-2 bg-goldWarm rounded-3xl blur opacity-40 group-hover:opacity-75 transition duration-500 pointer-events-none"></div>
-                            <div class="relative bg-cream p-3 rounded-3xl shadow-xl">
-                                <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden bg-goldLight/30">
-                                    <!-- Foto precargada directamente como foto8 (con respaldo automático de extensiones) -->
-                                    <img id="img-photo-3"
-                                         src="foto8.jpg" 
-                                         data-basename="foto8"
-                                         alt="Feliz cumpleaños Aura, tu sonrisa radiante" 
-                                         onerror="handleImageError(3)"
-                                         class="w-full h-full object-cover">
+        <div>
+          <label for="memory-photo" class="block text-xs font-semibold tracking-wide text-carbon uppercase">Foto del recuerdo (opcional)</label>
+          <input
+            id="memory-photo"
+            type="file"
+            accept="image/*"
+            class="mt-1.5 block w-full text-xs text-suave file:mr-3 file:rounded-full file:border-0 file:bg-vino file:px-4 file:py-2 file:text-xs file:font-medium file:text-crema hover:file:bg-vinoOscuro"
+          />
+          <p class="mt-1 text-[11px] text-suave">Se guarda localmente en tu navegador (se recomienda una imagen ligera).</p>
+        </div>
 
-                                    <!-- Ilustración SVG de respaldo SOLO si ninguna extensión carga -->
-                                    <div id="fallback-photo-3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cream via-goldLight/60 to-blush rounded-2xl">
-                                        <svg class="w-28 h-28 mb-3 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <circle cx="60" cy="60" r="54" fill="#FFFDF9" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4 4"/>
-                                            <rect x="34" y="62" width="52" height="24" rx="6" fill="#882D49"/>
-                                            <path d="M34 68C40 73 46 65 52 70C58 75 62 65 68 70C74 75 80 67 86 70" stroke="#F8D7E0" stroke-width="3" stroke-linecap="round"/>
-                                            <rect x="57" y="44" width="6" height="18" rx="2" fill="#D4AF37"/>
-                                            <path d="M60 30C60 30 65 36 65 39.5C65 42.2 62.8 44.5 60 44.5C57.2 44.5 55 42.2 55 39.5C55 36 60 30 60 30Z" fill="#F59E0B"/>
-                                        </svg>
-                                        <p class="font-serif font-bold text-burgundy text-base">¡Feliz Cumpleaños, Aura!</p>
-                                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-                                            Archivo enlazado: <span class="font-mono text-[11px] bg-white/90 px-1.5 py-0.5 rounded border border-amber-300 text-burgundy">foto8 (.jpg / .jpeg / .png / .webp)</span>
-                                        </p>
-                                        <p class="text-[11px] text-gray-500 mt-2">
-                                            Asegúrate de que <span class="font-semibold">foto8</span> esté en la misma carpeta que este HTML.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="pt-3 pb-1 text-center">
-                                    <p class="font-serif italic text-burgundy text-sm font-medium">"Brillando con luz propia hoy y siempre ✨"</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <div id="memory-preview-wrap" class="hidden">
+          <img id="memory-preview-img" src="" alt="Vista previa" class="h-40 w-full rounded-2xl object-cover border border-dorado/40" />
+          <button
+            id="remove-photo-btn"
+            type="button"
+            class="mt-2 text-xs font-medium text-terracota hover:underline"
+          >
+            Quitar foto
+          </button>
+        </div>
 
-                    <!-- Celebración Interactiva de Cumpleaños -->
-                    <div class="lg:col-span-7 p-6 sm:p-12">
-                        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-burgundyDark bg-goldLight px-3.5 py-1 rounded-full mb-4">
-                            <i class="fa-solid fa-crown text-amber-700"></i> Capítulo III • Tu Día Especial
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-goldLight mb-5">
-                            ¡Feliz Cumpleaños, Aura!
-                        </h2>
-                        <p class="text-rose-100 leading-relaxed text-sm sm:text-base mb-8">
-                            Hoy el mundo celebra el regalo más bonito: <strong>tu existencia</strong>. Me llena de orgullo verte sonreír así, tan llena de vida, alegría y sueños. Deseo que este nuevo año te traiga toda la felicidad que mereces, metas cumplidas y muchísimos momentos más para celebrar juntos.
-                        </p>
+        <div class="flex items-center justify-between pt-3">
+          <button
+            id="delete-memory-btn"
+            type="button"
+            class="hidden rounded-full px-4 py-2 text-xs font-semibold text-terracota transition hover:bg-terracota/10"
+          >
+            Eliminar recuerdo
+          </button>
+          <div class="ml-auto flex gap-2.5">
+            <button
+              id="cancel-modal-btn"
+              type="button"
+              class="rounded-full border border-dorado/60 bg-white px-4 py-2 text-sm font-medium text-suave hover:text-vino"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="rounded-full bg-vino px-5 py-2 text-sm font-medium text-crema hover:bg-vinoOscuro"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
-                        <!-- Pastel / 5 Velas interactivas para pedir un deseo -->
-                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 text-center relative z-20">
-                            <div class="flex items-center justify-between text-xs text-rose-100 mb-3 px-2">
-                                <span>Toca cada velita para soplarla o usa el botón:</span>
-                                <span id="candles-counter" class="bg-white/15 px-3 py-1 rounded-full font-semibold text-goldLight">
-                                    Velas apagadas: 0 / 5
-                                </span>
-                            </div>
+  <script>
+    (function () {
+      'use strict';
 
-                            <!-- Contenedor de 5 velitas con gran área táctil -->
-                            <div class="flex justify-center items-end gap-2 sm:gap-4 mb-3 pt-4 pb-2 select-none">
-                                <!-- Vela 1 -->
-                                <button type="button" onclick="toggleCandle(1)" aria-label="Soplar vela 1" class="group relative z-30 flex flex-col items-center p-2 rounded-xl hover:bg-white/10 transition cursor-pointer focus:outline-none">
-                                    <span id="smoke-1" class="smoke-wisp text-xs text-gray-200 pointer-events-none">💨</span>
-                                    <span id="flame-1" class="candle-flame block w-4 h-6 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full shadow-[0_0_14px_#FBBF24] pointer-events-none"></span>
-                                    <span class="block w-3 h-10 bg-rose-300 rounded-sm mt-1 border-b-2 border-rose-400 pointer-events-none"></span>
-                                </button>
+      // ==========================================
+      // 1. DATOS INICIALES
+      // ==========================================
+      const STORAGE_KEY = 'para_mama_samuel_camargo_memories_v1';
 
-                                <!-- Vela 2 -->
-                                <button type="button" onclick="toggleCandle(2)" aria-label="Soplar vela 2" class="group relative z-30 flex flex-col items-center p-2 rounded-xl hover:bg-white/10 transition cursor-pointer focus:outline-none">
-                                    <span id="smoke-2" class="smoke-wisp text-xs text-gray-200 pointer-events-none">💨</span>
-                                    <span id="flame-2" class="candle-flame block w-4 h-7 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full shadow-[0_0_16px_#FBBF24] pointer-events-none"></span>
-                                    <span class="block w-3.5 h-12 bg-goldLight rounded-sm mt-1 border-b-2 border-amber-400 pointer-events-none"></span>
-                                </button>
-
-                                <!-- Vela 3 (Central) -->
-                                <button type="button" onclick="toggleCandle(3)" aria-label="Soplar vela 3" class="group relative z-30 flex flex-col items-center p-2 rounded-xl hover:bg-white/10 transition cursor-pointer focus:outline-none">
-                                    <span id="smoke-3" class="smoke-wisp text-xs text-gray-200 pointer-events-none">💨</span>
-                                    <span id="flame-3" class="candle-flame block w-5 h-8 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full shadow-[0_0_18px_#FBBF24] pointer-events-none"></span>
-                                    <span class="block w-4 h-14 bg-white rounded-sm mt-1 border-b-2 border-rose-200 pointer-events-none"></span>
-                                </button>
-
-                                <!-- Vela 4 -->
-                                <button type="button" onclick="toggleCandle(4)" aria-label="Soplar vela 4" class="group relative z-30 flex flex-col items-center p-2 rounded-xl hover:bg-white/10 transition cursor-pointer focus:outline-none">
-                                    <span id="smoke-4" class="smoke-wisp text-xs text-gray-200 pointer-events-none">💨</span>
-                                    <span id="flame-4" class="candle-flame block w-4 h-7 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full shadow-[0_0_16px_#FBBF24] pointer-events-none"></span>
-                                    <span class="block w-3.5 h-12 bg-goldLight rounded-sm mt-1 border-b-2 border-amber-400 pointer-events-none"></span>
-                                </button>
-
-                                <!-- Vela 5 -->
-                                <button type="button" onclick="toggleCandle(5)" aria-label="Soplar vela 5" class="group relative z-30 flex flex-col items-center p-2 rounded-xl hover:bg-white/10 transition cursor-pointer focus:outline-none">
-                                    <span id="smoke-5" class="smoke-wisp text-xs text-gray-200 pointer-events-none">💨</span>
-                                    <span id="flame-5" class="candle-flame block w-4 h-6 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full shadow-[0_0_14px_#FBBF24] pointer-events-none"></span>
-                                    <span class="block w-3 h-10 bg-rose-300 rounded-sm mt-1 border-b-2 border-rose-400 pointer-events-none"></span>
-                                </button>
-                            </div>
-
-                            <!-- Banner de deseo concedido -->
-                            <div id="wish-banner" class="hidden mb-4 p-3.5 rounded-xl bg-gradient-to-r from-goldWarm/30 via-amber-400/30 to-goldWarm/30 border border-goldLight/60 text-goldLight font-serif text-base sm:text-lg font-bold shadow-inner">
-                                ✨ ¡Deseo pedido! Feliz cumpleaños, Aura ❤️ ✨
-                            </div>
-
-                            <p id="wish-status" class="text-sm text-goldLight font-medium mb-4">
-                                Cierra los ojos, pide un deseo muy especial y apaga las velitas...
-                            </p>
-
-                            <div class="flex flex-wrap justify-center gap-3 relative z-30">
-                                <button type="button" id="blow-candles-btn" onclick="blowAllCandles()" class="bg-goldWarm hover:bg-amber-400 text-burgundyDark font-semibold px-5 py-2.5 rounded-full shadow-lg transition transform active:scale-95 flex items-center gap-2 cursor-pointer">
-                                    <span>Soplar todas las velitas 🌬️</span>
-                                </button>
-                                <button type="button" id="relight-candles-btn" onclick="relightAllCandles()" class="hidden bg-white/20 hover:bg-white/30 text-white font-medium px-5 py-2.5 rounded-full border border-white/30 transition transform active:scale-95 flex items-center gap-2 cursor-pointer">
-                                    <i class="fa-solid fa-fire text-amber-300"></i>
-                                    <span>Volver a encender</span>
-                                </button>
-                                <button type="button" onclick="launchBirthdayConfetti()" class="bg-white/20 hover:bg-white/30 text-white font-medium px-5 py-2.5 rounded-full border border-white/30 transition transform active:scale-95 flex items-center gap-2 cursor-pointer">
-                                    <span>🎉 ¡Lanzar Confeti!</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN INTERACTIVA: RAZONES POR LAS QUE TE AMO (FLIP CARDS) -->
-        <section class="reveal">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-semibold uppercase tracking-widest text-rose-600">Toca o pasa el cursor sobre cada tarjeta</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-2">
-                    Pequeñas Razones Por Las Que Te Amo, Aura
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Tarjeta 1 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner shadow-md rounded-3xl">
-                        <div class="flip-card-front bg-white border border-roseSoft">
-                            <div class="w-12 h-12 rounded-full bg-blush text-burgundy flex items-center justify-center text-xl mb-3">
-                                <i class="fa-solid fa-face-smile-beam"></i>
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-burgundy">Tu Sonrisa</h3>
-                            <p class="text-xs text-gray-400 mt-2">Toca para descubrir</p>
-                        </div>
-                        <div class="flip-card-back bg-gradient-to-br from-burgundy to-rose-700 text-white">
-                            <p class="text-sm leading-relaxed">
-                                Porque cuando sonríes iluminas cualquier lugar y haces que todos mis problemas desaparezcan al instante.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 2 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner shadow-md rounded-3xl">
-                        <div class="flip-card-front bg-white border border-roseSoft">
-                            <div class="w-12 h-12 rounded-full bg-blush text-burgundy flex items-center justify-center text-xl mb-3">
-                                <i class="fa-solid fa-hand-holding-heart"></i>
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-burgundy">Tus Abrazos</h3>
-                            <p class="text-xs text-gray-400 mt-2">Toca para descubrir</p>
-                        </div>
-                        <div class="flip-card-back bg-gradient-to-br from-burgundy to-rose-700 text-white">
-                            <p class="text-sm leading-relaxed">
-                                Porque en tus brazos encontré el refugio más cálido, seguro y bonito que jamás imaginé tener.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 3 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner shadow-md rounded-3xl">
-                        <div class="flip-card-front bg-white border border-roseSoft">
-                            <div class="w-12 h-12 rounded-full bg-goldLight/60 text-amber-800 flex items-center justify-center text-xl mb-3">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-burgundy">Tu Forma de Ser</h3>
-                            <p class="text-xs text-gray-400 mt-2">Toca para descubrir</p>
-                        </div>
-                        <div class="flip-card-back bg-gradient-to-br from-burgundy to-rose-700 text-white">
-                            <p class="text-sm leading-relaxed">
-                                Admiro tu alegría, tu nobleza, tu autenticidad y la manera tan especial en que haces sentir queridos a quienes te rodean.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 4 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner shadow-md rounded-3xl">
-                        <div class="flip-card-front bg-white border border-roseSoft">
-                            <div class="w-12 h-12 rounded-full bg-blush text-burgundy flex items-center justify-center text-xl mb-3">
-                                <i class="fa-solid fa-infinity"></i>
-                            </div>
-                            <h3 class="font-serif font-bold text-lg text-burgundy">Nuestros Recuerdos</h3>
-                            <p class="text-xs text-gray-400 mt-2">Toca para descubrir</p>
-                        </div>
-                        <div class="flip-card-back bg-gradient-to-br from-burgundy to-rose-700 text-white">
-                            <p class="text-sm leading-relaxed">
-                                Porque cada visita, cada charla y cada mes a tu lado se convierte en mi recuerdo favorito.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NOTA FINAL PERSONALIZABLE -->
-        <section class="reveal max-w-3xl mx-auto">
-            <div class="bg-blush/70 border-2 border-dashed border-rose-300 rounded-3xl p-6 sm:p-10 text-center relative">
-                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-burgundy bg-white px-3 py-1 rounded-full shadow-sm mb-4">
-                    <i class="fa-solid fa-pen-nib"></i>
-                    <span>Dedicatoria personalizable (haz clic en el texto para editar)</span>
-                </div>
-
-                <h3 contenteditable="true" class="font-serif text-2xl sm:text-3xl font-bold text-burgundy outline-none focus:bg-white/70 rounded-lg px-2 py-1 transition">
-                    Para Aura, con todo mi corazón ❤️
-                </h3>
-
-                <p contenteditable="true" class="mt-4 text-gray-700 text-sm sm:text-base leading-relaxed outline-none focus:bg-white/70 rounded-xl p-3 transition">
-                    "Gracias por estos 9 meses maravillosos, por abrirme las puertas de tu casa y de tu vida, y por permitirme celebrar un año más de tu existencia. Que nuestra historia siga escribiéndose con amor, respeto y muchas risas. Siempre tuyo."
-                </p>
-
-                <p contenteditable="true" class="mt-4 font-serif italic text-burgundy font-semibold text-base sm:text-lg outline-none focus:bg-white/70 rounded-lg px-2 py-1 inline-block transition">
-                    — Con todo mi amor, para mi mujer ✨
-                </p>
-
-                <div class="mt-8">
-                    <button type="button" onclick="triggerHeartRain()" class="bg-gradient-to-r from-burgundy to-rose-600 hover:from-burgundyDark hover:to-rose-700 text-white font-medium px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-2.5 cursor-pointer">
-                        <i class="fa-solid fa-heart text-goldLight animate-bounce"></i>
-                        <span>Lluvia de Corazones y Confeti</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="relative z-10 border-t border-roseSoft bg-white/80 py-8 text-center text-xs sm:text-sm text-gray-500 px-4">
-        <p class="font-serif text-burgundy text-base mb-1">9 Meses • Primera Visita • Feliz Cumpleaños, Aura</p>
-        <p>Hecho con mucho cariño para celebrar los momentos más bonitos juntos.</p>
-    </footer>
-
-    <!-- Lógica Interactiva -->
-    <script>
-        // 1. Respaldo inteligente de extensiones (.jpg -> .jpeg -> .png -> .webp) para foto6, foto7 y foto8
-        const supportedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
-        const photoAttemptIndex = { 1: 0, 2: 0, 3: 0 };
-
-        function handleImageError(index) {
-            const img = document.getElementById('img-photo-' + index);
-            const fallback = document.getElementById('fallback-photo-' + index);
-            if (!img) return;
-
-            const baseName = img.getAttribute('data-basename');
-            photoAttemptIndex[index] = (photoAttemptIndex[index] || 0) + 1;
-
-            // Intentar la siguiente extensión disponible antes de mostrar el respaldo ilustrado
-            if (photoAttemptIndex[index] < supportedExtensions.length) {
-                const nextExt = supportedExtensions[photoAttemptIndex[index]];
-                img.src = `${baseName}.${nextExt}`;
-            } else {
-                img.classList.add('hidden');
-                if (fallback) fallback.classList.remove('hidden');
-            }
+      const defaultMemories = [
+        {
+          id: 'entrenar-casa',
+          title: 'Entrenar juntos en casa',
+          tag: 'Fuerza & constancia',
+          description: 'Esas rutinas compartidas donde el cansancio se vuelve risa y disciplina. Entrenar contigo me enseñó a no rendirme cuando empieza a costar.',
+          image: 'https://placehold.co/800x480/6E2630/FAF5EE?text=Entrenar+Juntos+en+Casa',
+          emoji: '💪'
+        },
+        {
+          id: 'apoyo-cada-paso',
+          title: 'Apoyar cada paso',
+          tag: 'Motor de vida',
+          description: 'Estuviste en mis comienzos, en mis dudas y en mis metas. Tu fe en mí siempre llegó antes que mi propia seguridad.',
+          image: 'https://placehold.co/800x480/B85D43/FAF5EE?text=Apoyo+en+Cada+Paso',
+          emoji: '🌱'
+        },
+        {
+          id: 'charlas-sinceras',
+          title: 'Las charlas que ordenan el alma',
+          tag: 'Sabiduría cercana',
+          description: 'Conversaciones sin prisa, un consejo dado con calma y esa forma única de escuchar que hace que todo parezca posible.',
+          image: 'https://placehold.co/800x480/C79A5B/2D2220?text=Charlas+de+Corazon',
+          emoji: '☕'
+        },
+        {
+          id: 'carino-diario',
+          title: 'El cariño diario',
+          tag: 'Hogar eterno',
+          description: 'Los detalles pequeños de todos los días: preguntar si ya llegué, cuidar mi salud y regalarme una presencia que siempre sana.',
+          image: 'https://placehold.co/800x480/4E1720/FAF5EE?text=Carino+Diario',
+          emoji: '🏡'
         }
+      ];
 
-        // 3. Animación Reveal al hacer scroll
-        function handleScrollReveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            const windowHeight = window.innerHeight;
-            reveals.forEach(el => {
-                const elementTop = el.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 80) {
-                    el.classList.add('active');
-                }
-            });
+      const reasonsData = [
+        {
+          num: '01',
+          title: 'Tu fortaleza silenciosa',
+          message: 'Sabes sostener el hogar y el ánimo de todos sin perder la ternura ni la dignidad.'
+        },
+        {
+          num: '02',
+          title: 'Tu generosidad sin medidas',
+          message: 'Siempre das lo mejor de ti, incluso cuando nadie está mirando ni esperando nada a cambio.'
+        },
+        {
+          num: '03',
+          title: 'Tu palabra justa',
+          message: 'Tienes el don de consolar sin engañar y de corregir con un amor que construye.'
+        },
+        {
+          num: '04',
+          title: 'Tu valentía para empezar',
+          message: 'Cada día vuelves a intentarlo con ganas, demostrando que la edad nunca apaga los sueños.'
+        },
+        {
+          num: '05',
+          title: 'Tu humor y calidez',
+          message: 'Una risa tuya cambia el clima de cualquier habitación y me devuelve a lo esencial.'
+        },
+        {
+          num: '06',
+          title: 'Por ser mi mamá',
+          message: 'Porque en un mundo cambiante, tu amor ha sido la certeza más bonita de mi vida.'
         }
+      ];
 
-        // Generar corazones flotantes decorativos en el fondo
-        function createFloatingHearts() {
-            const container = document.getElementById('hearts-container');
-            if (!container) return;
+      const hugMessages = [
+        'Mamá, este abrazo virtual lleva todo el agradecimiento de Samuel David: que te abrace largo, te quite cualquier cansancio y te recuerde lo inmensamente amada que eres.',
+        'Cierra un segundo los ojos: aquí estoy, orgulloso de la mujer que eres, dándote las gracias por cada sacrificio, cada risa y cada oración por mí.',
+        'Que este abrazo te llegue como un café tibio en la mañana y una brisa suave en la tarde. Te quiero hoy, mañana y siempre, Mamá.'
+      ];
 
-            const heartSymbols = ['❤', '♥', '💕', '💖'];
-            const totalHearts = 18;
+      // ==========================================
+      // 2. ESTADO DE MOMENTOS (localStorage)
+      // ==========================================
+      let memories = loadMemories();
+      let editingImageData = null;
 
-            for (let i = 0; i < totalHearts; i++) {
-                const heart = document.createElement('span');
-                heart.className = 'floating-heart';
-                heart.textContent = heartSymbols[i % heartSymbols.length];
-                heart.style.left = `${Math.random() * 100}vw`;
-                heart.style.fontSize = `${14 + Math.random() * 18}px`;
-                heart.style.animationDuration = `${10 + Math.random() * 12}s`;
-                heart.style.animationDelay = `${Math.random() * 8}s`;
-                container.appendChild(heart);
-            }
+      function loadMemories() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultMemories);
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(defaultMemories);
+        } catch (err) {
+          console.warn('No se pudieron cargar los recuerdos desde localStorage:', err);
+          return structuredClone(defaultMemories);
         }
+      }
 
-        // 4. Confeti de Cumpleaños
-        function launchBirthdayConfetti() {
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 95,
-                    spread: 80,
-                    origin: { y: 0.65 },
-                    colors: ['#D4AF37', '#F43F5E', '#FCEEF2', '#882D49', '#FDE047']
-                });
-            }
+      function saveMemories() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+        } catch (err) {
+          showLetterFeedback('No se pudo guardar la foto por límite de espacio en el navegador. Intenta con una imagen más ligera.');
         }
+      }
 
-        // 5. Lógica interactiva de las 5 velitas de cumpleaños
-        const candleStates = [true, true, true, true, true]; // true = encendida, false = apagada
+      // ==========================================
+      // 3. RENDERIZADO DE MOMENTOS
+      // ==========================================
+      const memoriesGrid = document.getElementById('memories-grid');
 
-        function updateCandlesUI(justCompleted) {
-            const blownCount = candleStates.filter(lit => !lit).length;
-            const total = candleStates.length;
-            const counterEl = document.getElementById('candles-counter');
-            const bannerEl = document.getElementById('wish-banner');
-            const statusEl = document.getElementById('wish-status');
-            const blowBtn = document.getElementById('blow-candles-btn');
-            const relightBtn = document.getElementById('relight-candles-btn');
+      function renderMemories() {
+        memoriesGrid.innerHTML = '';
 
-            if (counterEl) {
-                counterEl.textContent = `Velas apagadas: ${blownCount} / ${total}`;
-            }
+        memories.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'group flex flex-col overflow-hidden rounded-3xl border border-dorado/35 bg-white/90 shadow-md shadow-vino/5 transition hover:-translate-y-0.5 hover:shadow-xl';
 
-            if (blownCount === total) {
-                bannerEl.classList.remove('hidden');
-                statusEl.classList.add('hidden');
-                blowBtn.classList.add('hidden');
-                relightBtn.classList.remove('hidden');
-                if (justCompleted) {
-                    launchBirthdayConfetti();
-                }
-            } else {
-                bannerEl.classList.add('hidden');
-                statusEl.classList.remove('hidden');
-                blowBtn.classList.remove('hidden');
-                if (blownCount > 0) {
-                    relightBtn.classList.remove('hidden');
-                    statusEl.textContent = `¡Sigue soplando! Te faltan ${total - blownCount} velita(s) por apagar...`;
-                } else {
-                    relightBtn.classList.add('hidden');
-                    statusEl.textContent = 'Cierra los ojos, pide un deseo muy especial y apaga las velitas...';
-                }
-            }
-        }
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'relative h-52 w-full overflow-hidden bg-cremaOscuro';
 
-        function setCandleState(num, isLit) {
-            const idx = num - 1;
-            const wasLit = candleStates[idx];
-            candleStates[idx] = isLit;
+          const img = document.createElement('img');
+          img.src = item.image || 'https://placehold.co/800x480/FAF5EE/6E2630?text=Recuerdo+Especial';
+          img.alt = item.title;
+          img.className = 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = 'https://placehold.co/800x480/FAF5EE/6E2630?text=Recuerdo+Especial';
+          };
 
-            const flame = document.getElementById('flame-' + num);
-            const smoke = document.getElementById('smoke-' + num);
+          const badge = document.createElement('span');
+          badge.className = 'absolute top-3 left-3 rounded-full bg-crema/95 px-3 py-1 text-xs font-medium text-vino shadow-sm';
+          badge.textContent = `${item.emoji || '✨'} ${item.tag || 'Recuerdo'}`;
 
-            if (flame) {
-                if (isLit) {
-                    flame.classList.remove('extinguished');
-                } else {
-                    flame.classList.add('extinguished');
-                }
-            }
+          imgWrap.appendChild(img);
+          imgWrap.appendChild(badge);
 
-            if (smoke) {
-                if (!isLit && wasLit) {
-                    smoke.classList.add('active');
-                    setTimeout(() => smoke.classList.remove('active'), 1100);
-                } else {
-                    smoke.classList.remove('active');
-                }
-            }
-        }
+          const body = document.createElement('div');
+          body.className = 'flex flex-1 flex-col justify-between p-6';
 
-        function toggleCandle(num) {
-            const idx = num - 1;
-            const wasAllBlown = candleStates.every(lit => !lit);
-            setCandleState(num, !candleStates[idx]);
-            const isNowAllBlown = candleStates.every(lit => !lit);
-            updateCandlesUI(!wasAllBlown && isNowAllBlown);
-        }
+          const textGroup = document.createElement('div');
+          const title = document.createElement('h3');
+          title.className = 'font-serif text-2xl font-semibold text-vino';
+          title.textContent = item.title;
 
-        function blowAllCandles() {
-            const wasAllBlown = candleStates.every(lit => !lit);
-            for (let i = 1; i <= candleStates.length; i++) {
-                setCandleState(i, false);
-            }
-            updateCandlesUI(!wasAllBlown);
-        }
+          const desc = document.createElement('p');
+          desc.className = 'mt-2.5 text-sm leading-relaxed text-suave';
+          desc.textContent = item.description;
 
-        function relightAllCandles() {
-            for (let i = 1; i <= candleStates.length; i++) {
-                setCandleState(i, true);
-            }
-            updateCandlesUI(false);
-        }
+          textGroup.appendChild(title);
+          textGroup.appendChild(desc);
 
-        // 6. Lluvia de corazones y confeti romántico
-        function triggerHeartRain() {
-            if (typeof confetti === 'function') {
-                const duration = 2200;
-                const end = Date.now() + duration;
+          const actions = document.createElement('div');
+          actions.className = 'mt-5 flex items-center justify-between border-t border-cremaOscuro pt-4';
 
-                (function frame() {
-                    confetti({
-                        particleCount: 5,
-                        angle: 60,
-                        spread: 55,
-                        origin: { x: 0 },
-                        colors: ['#882D49', '#F43F5E', '#D4AF37', '#FDA4AF']
-                    });
-                    confetti({
-                        particleCount: 5,
-                        angle: 120,
-                        spread: 55,
-                        origin: { x: 1 },
-                        colors: ['#882D49', '#F43F5E', '#D4AF37', '#FDA4AF']
-                    });
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-terracota transition hover:text-vino';
+          editBtn.textContent = 'Editar o cambiar foto →';
+          editBtn.addEventListener('click', () => openMemoryModal(item.id));
 
-                    if (Date.now() < end) {
-                        requestAnimationFrame(frame);
-                    }
-                }());
-            }
-        }
+          actions.appendChild(editBtn);
 
-        // Inicialización al cargar
-        window.addEventListener('DOMContentLoaded', () => {
-            createFloatingHearts();
-            handleScrollReveal();
+          body.appendChild(textGroup);
+          body.appendChild(actions);
+
+          card.appendChild(imgWrap);
+          card.appendChild(body);
+          memoriesGrid.appendChild(card);
         });
-        window.addEventListener('scroll', handleScrollReveal);
-    </script>
+      }
+
+      // ==========================================
+      // 4. MODAL DE EDICIÓN / CREACIÓN
+      // ==========================================
+      const modal = document.getElementById('memory-modal');
+      const memoryForm = document.getElementById('memory-form');
+      const memoryIdInput = document.getElementById('memory-id');
+      const memoryTitleInput = document.getElementById('memory-title');
+      const memoryTagInput = document.getElementById('memory-tag');
+      const memoryDescInput = document.getElementById('memory-desc');
+      const memoryPhotoInput = document.getElementById('memory-photo');
+      const previewWrap = document.getElementById('memory-preview-wrap');
+      const previewImg = document.getElementById('memory-preview-img');
+      const removePhotoBtn = document.getElementById('remove-photo-btn');
+      const deleteMemoryBtn = document.getElementById('delete-memory-btn');
+      const modalTitle = document.getElementById('memory-modal-title');
+
+      function openMemoryModal(id = null) {
+        memoryForm.reset();
+        editingImageData = null;
+
+        if (id) {
+          const item = memories.find((m) => m.id === id);
+          if (!item) return;
+          modalTitle.textContent = 'Editar recuerdo';
+          memoryIdInput.value = item.id;
+          memoryTitleInput.value = item.title;
+          memoryTagInput.value = item.tag || '';
+          memoryDescInput.value = item.description;
+          editingImageData = item.image || null;
+          deleteMemoryBtn.classList.remove('hidden');
+
+          if (editingImageData) {
+            previewImg.src = editingImageData;
+            previewWrap.classList.remove('hidden');
+          } else {
+            previewWrap.classList.add('hidden');
+          }
+        } else {
+          modalTitle.textContent = 'Nuevo recuerdo';
+          memoryIdInput.value = '';
+          deleteMemoryBtn.classList.add('hidden');
+          previewWrap.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeMemoryModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('add-memory-btn').addEventListener('click', () => openMemoryModal(null));
+      document.getElementById('close-modal-btn').addEventListener('click', closeMemoryModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeMemoryModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeMemoryModal();
+      });
+
+      memoryPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          editingImageData = ev.target.result;
+          previewImg.src = editingImageData;
+          previewWrap.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removePhotoBtn.addEventListener('click', () => {
+        editingImageData = 'https://placehold.co/800x480/FAF5EE/6E2630?text=Recuerdo+Especial';
+        memoryPhotoInput.value = '';
+        previewWrap.classList.add('hidden');
+      });
+
+      deleteMemoryBtn.addEventListener('click', () => {
+        const id = memoryIdInput.value;
+        if (!id) return;
+        memories = memories.filter((m) => m.id !== id);
+        if (!memories.length) {
+          memories = structuredClone(defaultMemories);
+        }
+        saveMemories();
+        renderMemories();
+        closeMemoryModal();
+      });
+
+      memoryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = memoryIdInput.value;
+        const payload = {
+          id: id || `recuerdo-${Date.now()}`,
+          title: memoryTitleInput.value.trim(),
+          tag: memoryTagInput.value.trim() || 'Recuerdo',
+          description: memoryDescInput.value.trim(),
+          image: editingImageData || 'https://placehold.co/800x480/FAF5EE/6E2630?text=Recuerdo+Especial',
+          emoji: '💛'
+        };
+
+        if (id) {
+          memories = memories.map((m) => (m.id === id ? { ...m, ...payload } : m));
+        } else {
+          memories.unshift(payload);
+        }
+
+        saveMemories();
+        renderMemories();
+        closeMemoryModal();
+      });
+
+      document.getElementById('reset-memories-btn').addEventListener('click', () => {
+        memories = structuredClone(defaultMemories);
+        saveMemories();
+        renderMemories();
+        showLetterFeedback('Se restauraron los recuerdos originales de Samuel David.');
+      });
+
+      // ==========================================
+      // 5. RAZONES POR LAS QUE TE ADMIRO (FLIP)
+      // ==========================================
+      const reasonsGrid = document.getElementById('reasons-grid');
+
+      function renderReasons() {
+        reasonsGrid.innerHTML = '';
+
+        reasonsData.forEach((reason) => {
+          const wrapper = document.createElement('button');
+          wrapper.type = 'button';
+          wrapper.className = 'flip-card w-full text-left focus:outline-none';
+          wrapper.setAttribute('aria-pressed', 'false');
+
+          wrapper.innerHTML = `
+            <div class="flip-card-inner">
+              <div class="flip-card-front flex flex-col justify-between border border-dorado/45 bg-white/90 p-6 shadow-md shadow-vino/5">
+                <div class="flex items-center justify-between">
+                  <span class="font-serif text-3xl font-semibold text-dorado">${reason.num}</span>
+                  <span class="rounded-full bg-crema px-3 py-1 text-[11px] font-medium text-terracota">Toca para leer</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-vino">${reason.title}</h3>
+                </div>
+              </div>
+              <div class="flip-card-back flex flex-col justify-center border border-vino/30 bg-gradient-to-br from-vino to-vinoOscuro p-6 text-crema shadow-lg">
+                <p class="text-xs font-semibold tracking-widest text-dorado uppercase">${reason.title}</p>
+                <p class="mt-3 font-serif text-xl leading-relaxed">${reason.message}</p>
+              </div>
+            </div>
+          `;
+
+          wrapper.addEventListener('click', () => {
+            const isFlipped = wrapper.classList.toggle('is-flipped');
+            wrapper.setAttribute('aria-pressed', String(isFlipped));
+          });
+
+          reasonsGrid.appendChild(wrapper);
+        });
+      }
+
+      // ==========================================
+      // 6. COPIAR Y DESCARGAR DEDICATORIA
+      // ==========================================
+      const feedbackEl = document.getElementById('letter-feedback');
+
+      function showLetterFeedback(msg) {
+        feedbackEl.textContent = msg;
+        feedbackEl.classList.remove('hidden');
+        clearTimeout(showLetterFeedback._timer);
+        showLetterFeedback._timer = setTimeout(() => {
+          feedbackEl.classList.add('hidden');
+        }, 4200);
+      }
+
+      function getFullDedicationText() {
+        const paragraphs = Array.from(document.querySelectorAll('#letter-body p'))
+          .map((p) => p.textContent.trim())
+          .join('\n\n');
+        return `${paragraphs}\n\nCon todo mi amor y gratitud,\nSamuel David Camargo Nossa`;
+      }
+
+      document.getElementById('copy-dedication-btn').addEventListener('click', () => {
+        const text = getFullDedicationText();
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+
+        try {
+          document.execCommand('copy');
+          showLetterFeedback('Dedicatoria copiada al portapapeles para compartir con Mamá.');
+        } catch (err) {
+          showLetterFeedback('No se pudo copiar automáticamente; puedes seleccionar la carta directamente.');
+        }
+        document.body.removeChild(temp);
+      });
+
+      document.getElementById('download-dedication-btn').addEventListener('click', () => {
+        const text = getFullDedicationText();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Dedicatoria-Para-Mama-Samuel-David.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showLetterFeedback('Carta descargada como archivo de texto.');
+      });
+
+      // ==========================================
+      // 7. ANIMACIÓN DE PÉTALOS / CORAZONES (CANVAS)
+      // ==========================================
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const ambientCtx = ambientCanvas.getContext('2d');
+      let ambientActive = false;
+      let particleMode = 'petals'; // 'petals' | 'hearts'
+      let petals = [];
+      let ambientRaf = null;
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        [ambientCanvas, confettiCanvas].forEach((cvs) => {
+          cvs.width = Math.floor(w * dpr);
+          cvs.height = Math.floor(h * dpr);
+          const ctx = cvs.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
+
+      function createPetal() {
+        const colors = ['#D98A79', '#B85D43', '#E3B78A', '#9E3B49'];
+        return {
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * 140,
+          size: 7 + Math.random() * 9,
+          speedY: 0.8 + Math.random() * 1.4,
+          speedX: -0.6 + Math.random() * 1.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.45 + Math.random() * 0.4
+        };
+      }
+
+      function drawHeart(ctx, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.55;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.6, -s * 1.4, 0, -s * 0.5);
+        ctx.bezierCurveTo(s * 0.6, -s * 1.4, s * 1.2, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPetal(ctx, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, size, size * 0.58, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loopAmbient() {
+        ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        if (ambientActive && petals.length < 36 && Math.random() < 0.35) {
+          petals.push(createPetal());
+        }
+
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.015) * 0.45;
+          p.angle += p.spin;
+
+          ambientCtx.save();
+          ambientCtx.translate(p.x, p.y);
+          ambientCtx.rotate(p.angle);
+          if (particleMode === 'hearts') {
+            drawHeart(ambientCtx, p.size, p.color, p.alpha);
+          } else {
+            drawPetal(ambientCtx, p.size, p.color, p.alpha);
+          }
+          ambientCtx.restore();
+
+          if (p.y > window.innerHeight + 40) {
+            if (ambientActive) {
+              petals[i] = createPetal();
+            } else {
+              petals.splice(i, 1);
+            }
+          }
+        }
+
+        if (ambientActive || petals.length > 0) {
+          ambientRaf = requestAnimationFrame(loopAmbient);
+        } else {
+          ambientRaf = null;
+        }
+      }
+
+      function syncPetalButtons() {
+        const label = document.getElementById('petals-label');
+        const heroText = document.getElementById('hero-petals-text');
+        const toggleBtn = document.getElementById('toggle-petals-btn');
+
+        label.textContent = ambientActive ? 'Pausar pétalos' : 'Activar pétalos';
+        heroText.textContent = ambientActive ? 'Pausar animación suave' : 'Reproducir pétalos y corazones';
+        toggleBtn.setAttribute('aria-pressed', String(ambientActive));
+      }
+
+      function toggleAmbient() {
+        ambientActive = !ambientActive;
+        syncPetalButtons();
+        if (ambientActive && !ambientRaf) {
+          for (let i = 0; i < 16; i++) {
+            const p = createPetal();
+            p.y = Math.random() * window.innerHeight;
+            petals.push(p);
+          }
+          loopAmbient();
+        }
+      }
+
+      document.getElementById('toggle-petals-btn').addEventListener('click', toggleAmbient);
+      document.getElementById('hero-petals-btn').addEventListener('click', toggleAmbient);
+
+      document.getElementById('mode-style-btn').addEventListener('click', () => {
+        particleMode = particleMode === 'petals' ? 'hearts' : 'petals';
+        document.getElementById('particle-mode-label').textContent =
+          particleMode === 'petals' ? 'Pétalos' : 'Corazones';
+        if (!ambientActive) toggleAmbient();
+      });
+
+      // ==========================================
+      // 8. SORPRESA / ABRAZO VIRTUAL + CONFETI
+      // ==========================================
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRaf = null;
+      let hugIndex = 0;
+
+      function launchSoftConfetti() {
+        const palette = ['#C79A5B', '#FAF5EE', '#E59882', '#9E3B49', '#F2D5A7'];
+        for (let i = 0; i < 95; i++) {
+          confettiPieces.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: -15 - Math.random() * 120,
+            w: 6 + Math.random() * 7,
+            h: 4 + Math.random() * 5,
+            vx: -2.5 + Math.random() * 5,
+            vy: 2 + Math.random() * 3.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1
+          });
+        }
+
+        if (!confettiRaf) loopConfetti();
+      }
+
+      function loopConfetti() {
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+          const c = confettiPieces[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.04;
+          c.rot += c.vRot;
+          if (c.y > window.innerHeight * 0.78) {
+            c.alpha -= 0.025;
+          }
+
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.max(0, c.alpha);
+          confettiCtx.translate(c.x, c.y);
+          confettiCtx.rotate(c.rot);
+          confettiCtx.fillStyle = c.color;
+          confettiCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          confettiCtx.restore();
+
+          if (c.alpha <= 0 || c.y > window.innerHeight + 30) {
+            confettiPieces.splice(i, 1);
+          }
+        }
+
+        if (confettiPieces.length > 0) {
+          confettiRaf = requestAnimationFrame(loopConfetti);
+        } else {
+          confettiRaf = null;
+        }
+      }
+
+      const hugBox = document.getElementById('hug-message-box');
+      const hugText = document.getElementById('hug-text');
+
+      function showHugMessage(advance = false) {
+        if (advance) {
+          hugIndex = (hugIndex + 1) % hugMessages.length;
+        }
+        hugText.textContent = hugMessages[hugIndex];
+        hugBox.classList.remove('hidden');
+        launchSoftConfetti();
+      }
+
+      document.getElementById('hug-btn').addEventListener('click', () => showHugMessage(false));
+      document.getElementById('next-hug-btn').addEventListener('click', () => showHugMessage(true));
+
+      // ==========================================
+      // 9. INICIALIZACIÓN
+      // ==========================================
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+      renderMemories();
+      renderReasons();
+    })();
+  </script>
 </body>
 </html>
-```
